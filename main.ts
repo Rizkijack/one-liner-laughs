@@ -4,6 +4,8 @@ import { join } from "node:path";
 
 const LINE =
   "My therapist told me to stop catastrophizing, so I immediately imagined the worst way that could go.";
+// The gate reads 1..200 characters: fail loudly here instead of silently losing a valid entry.
+if ([...LINE].length > 200) throw new Error("entry line is over the 200-character gate");
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true, mode: 0o755 });
