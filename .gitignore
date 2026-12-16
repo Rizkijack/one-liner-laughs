@@ -1,0 +1,15 @@
+# secrets and local artifacts - never commit
+*.keypair.json
+keypair*.json
+wallet*.json
+*credentials*
+.env
+.env.*
+transcripts.tar.gz
+makefun-run.json
+
+# tooling
+node_modules/
+__pycache__/
+output/
+dist/
